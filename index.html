@@ -1,1 +1,160 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond Limits AI Video Generator</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#070d19;color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+padding:35px 15px;text-align:center;
+background:linear-gradient(120deg,#10234b,#064b75);
+}
+header h1{color:#4bd5ff;font-size:29px}
+header p{color:#d2e9ff}
+main{max-width:850px;margin:auto;padding:20px}
+.card{
+background:#101d32;padding:22px;
+border:1px solid #263f61;
+border-radius:15px;margin-bottom:20px;
+}
+h2{color:#54caff}
+label{display:block;margin:16px 0 8px;color:#75d6ff}
+input,textarea,select{
+width:100%;padding:14px;border-radius:8px;
+border:1px solid #36506e;background:#071326;
+color:white;font-size:15px;
+}
+textarea{height:120px}
+button{
+width:100%;padding:15px;margin-top:15px;
+border:0;border-radius:8px;
+background:linear-gradient(90deg,#087de0,#00b9ce);
+color:white;font-size:17px;font-weight:bold;
+}
+#output{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+footer{text-align:center;color:#8da9c8;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BEYOND LIMITS AI</h1>
+<p>AI Cinematic Video Creation Studio</p>
+<p>Imagine • Create • Explore</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Create Your Documentary</h2>
+
+<label>Video Title</label>
+<input id="title" placeholder="Enter your video title">
+
+<label>Describe Your Idea</label>
+<textarea id="idea" placeholder="Describe your documentary idea..."></textarea>
+
+<label>Video Duration</label>
+<select id="duration">
+<option>5 Minutes</option>
+<option>10 Minutes</option>
+</select>
+
+<label>Category</label>
+<select id="category">
+<option>Science</option>
+<option>Space and Universe</option>
+<option>Nature and Wildlife</option>
+<option>History</option>
+<option>Artificial Intelligence</option>
+<option>Technology</option>
+</select>
+
+<label>AI Voice Language</label>
+<select id="voice">
+<option>English</option>
+<option>Urdu</option>
+<option>Hindi</option>
+</select>
+
+<label>Video Format</label>
+<select id="format">
+<option>16:9 YouTube</option>
+<option>9:16 Shorts</option>
+</select>
+
+<button onclick="createProject()">Generate AI Video Project</button>
+</div>
+
+<div class="card">
+<h2>Your Generated Project</h2>
+<div id="output">Your video project will appear here.</div>
+<button onclick="copyProject()">Copy Project</button>
+</div>
+</main>
+
+<footer>
+Beyond Limits AI © 2026
+<br>Explore Beyond Imagination
+</footer>
+
+<script>
+function createProject(){
+let title=document.getElementById("title").value;
+let idea=document.getElementById("idea").value;
+let duration=document.getElementById("duration").value;
+let category=document.getElementById("category").value;
+let voice=document.getElementById("voice").value;
+let format=document.getElementById("format").value;
+
+if(!idea.trim()){
+alert("Please enter a video description.");
+return;
+}
+
+let count=duration==="5 Minutes"?10:20;
+
+let result=
+"BEYOND LIMITS AI VIDEO PROJECT\n\n"+
+"TITLE: "+(title||"Untitled")+"\n"+
+"IDEA: "+idea+"\n"+
+"DURATION: "+duration+"\n"+
+"CATEGORY: "+category+"\n"+
+"VOICE: "+voice+"\n"+
+"FORMAT: "+format+"\n\n"+
+"SCENE-BY-SCENE CINEMATIC PLAN\n\n";
+
+for(let i=1;i<=count;i++){
+result+="SCENE "+i+"\n"+
+"Visual: Cinematic realistic visuals about "+idea+
+"\nCamera: Smooth professional camera movement."+
+"\nLighting: Realistic cinematic lighting."+
+"\nNarration: Write informative "+voice+" narration."+
+"\nTransition: Smooth documentary transition.\n\n";
+}
+
+result+="END OF PROJECT\n"+
+"Include an engaging introduction, informative narration, "+
+"realistic visuals and a powerful conclusion.";
+
+document.getElementById("output").textContent=result;
+}
+
+function copyProject(){
+let text=document.getElementById("output").textContent;
+if(text==="Your video project will appear here."){
+alert("Generate your project first.");
+return;
+}
+navigator.clipboard.writeText(text)
+.then(()=>alert("Project copied successfully!"))
+.catch(()=>alert("Copy unavailable. Select the text manually."));
+}
+</script>
+</body>
+</html>
